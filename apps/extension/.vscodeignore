@@ -1,0 +1,16 @@
+# Exclude dev files from VSIX
+.vscodeignore
+src/
+tsconfig.json
+esbuild.config.js
+.turbo/
+
+# Exclude source TypeScript and maps in production
+# (keep out/ which has the bundled js + sourcemap)
+*.ts
+
+# Keep ONLY these in the VSIX:
+!out/extension.js
+!out/extension.js.map
+!package.json
+!node_modules/node-pty/**

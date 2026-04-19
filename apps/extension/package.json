@@ -1,0 +1,44 @@
+{
+  "name": "mobile-tunnel-bridge",
+  "displayName": "Mobile Tunnel Bridge",
+  "description": "Exposes VS Code as a mobile-friendly PWA backend via WebSocket",
+  "version": "0.1.0",
+  "publisher": "mobile-tunnel",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "extensionKind": ["workspace"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mobileTunnel.copyUrl",
+        "title": "Mobile Bridge: Copy WebSocket URL"
+      },
+      {
+        "command": "mobileTunnel.showQR",
+        "title": "Mobile Bridge: Show QR Code"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "ws": "^8.18.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.14",
+    "@types/qrcode": "^1.5.5",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.7.3"
+  }
+}

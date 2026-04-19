@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist/
+*.vsix
+.env.local
+.turbo/
+
+vscode-mobile/
